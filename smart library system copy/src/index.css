@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+  --color-brand-cyan: #00f0ff;
+  --color-brand-blue: #0055ff;
+  --color-brand-purple: #8a2be2;
+  --color-brand-dark: #050510;
+  --color-brand-darker: #020205;
+  --color-brand-panel: rgba(10, 10, 25, 0.6);
+  --color-brand-glass-border: rgba(255, 255, 255, 0.08);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --bg-color: #020205;
+    --text-color: #f8fafc;
+  }
+
+  body {
+    @apply bg-[var(--bg-color)] text-[var(--text-color)] font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(0, 85, 255, 0.15), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(138, 43, 226, 0.15), transparent 40%),
+      linear-gradient(to bottom, #050510, #020205);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(138, 43, 226, 0.5);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 240, 255, 0.6);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-brand-panel backdrop-blur-xl border border-brand-glass-border shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] rounded-2xl;
+  }
+  
+  .glass-card {
+    @apply bg-[rgba(20,20,40,0.4)] backdrop-blur-md border border-[rgba(255,255,255,0.05)] rounded-xl transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    @apply border-[rgba(0,240,255,0.3)] shadow-[0_0_20px_rgba(0,240,255,0.1)];
+    transform: translateY(-4px);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-cyan to-brand-blue;
+  }
+
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-purple;
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+
+  .neon-border {
+    @apply border border-brand-cyan/50 shadow-[0_0_15px_rgba(0,240,255,0.3)_inset];
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden bg-brand-blue text-white font-medium py-2 px-6 rounded-lg transition-all duration-300 z-10;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-brand-cyan to-brand-blue opacity-0 transition-opacity duration-300 -z-10;
+  }
+
+  .btn-primary:hover::before {
+    @apply opacity-100;
+  }
+
+  .btn-primary:hover {
+    @apply shadow-[0_0_20px_rgba(0,240,255,0.4)] transform scale-105;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-brand-cyan/50 text-brand-cyan font-medium py-2 px-6 rounded-lg transition-all duration-300 hover:bg-brand-cyan/10 hover:shadow-[0_0_15px_rgba(0,240,255,0.2)];
+  }
+
+  .animated-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+  }
+
+  .input-field {
+    @apply w-full bg-[#0a0a1a] border border-[#2a2a3a] text-white px-4 py-3 rounded-lg outline-none transition-all duration-300;
+  }
+
+  .input-field:focus {
+    @apply border-brand-cyan shadow-[0_0_15px_rgba(0,240,255,0.2)];
+  }
+}

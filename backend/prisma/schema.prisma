@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int       @id @default(autoincrement())
+  fullName       String
+  usn            String?   @unique
+  email          String    @unique
+  password       String
+  role           String    @default("STUDENT") // "STUDENT" | "ADMIN" | "LIBRARIAN"
+  department     String?
+  walletBalance  Float     @default(0.0)
+  fineAmount     Float     @default(0.0)
+  profileImage   String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  borrowHistory  BorrowHistory[]
+  reservations   Reservation[]
+  notifications  Notification[]
+}
+
+model Book {
+  id               Int       @id @default(autoincrement())
+  title            String
+  author           String
+  category         String
+  isbn             String?   @unique
+  totalCopies      Int       @default(1)
+  availableCopies  Int       @default(1)
+  description      String?
+  coverImage       String?
+  rating           Float     @default(0.0)
+  shelfLocation    String?
+  qrCode           String?   // unique string or image url to identify
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  borrowHistory    BorrowHistory[]
+  reservations     Reservation[]
+}
+
+model BorrowHistory {
+  id             Int       @id @default(autoincrement())
+  userId         Int
+  bookId         Int
+  borrowDate     DateTime  @default(now())
+  borrowTime     String    // Storing as string or deriving from borrowDate
+  dueDate        DateTime
+  dueTime        String
+  returnDate     DateTime?
+  returnTime     String?
+  status         String    @default("BORROWED") // "BORROWED" | "RETURNED" | "OVERDUE"
+  fineAmount     Float     @default(0.0)
+  paymentStatus  String    @default("UNPAID") // "UNPAID" | "PAID"
+  qrScanLogs     String?
+  createdAt      DateTime  @default(now())
+
+  user           User      @relation(fields: [userId], references: [id])
+  book           Book      @relation(fields: [bookId], references: [id])
+}
+
+model Reservation {
+  id               Int       @id @default(autoincrement())
+  userId           Int
+  bookId           Int
+  reservationDate  DateTime  @default(now())
+  queuePosition    Int
+  status           String    @default("ACTIVE") // "ACTIVE" | "COMPLETED" | "CANCELLED"
+
+  user             User      @relation(fields: [userId], references: [id])
+  book             Book      @relation(fields: [bookId], references: [id])
+}
+
+model Notification {
+  id         Int       @id @default(autoincrement())
+  userId     Int
+  title      String
+  message    String
+  type       String    @default("INFO") // "INFO" | "ALERT" | "DUE"
+  isRead     Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+
+  user       User      @relation(fields: [userId], references: [id])
+}
+
+model Analytics {
+  id                Int      @id @default(autoincrement())
+  date              DateTime @unique @default(now())
+  dailyBorrowCount  Int      @default(0)
+  overdueBooks      Int      @default(0)
+  activeUsers       Int      @default(0)
+  lowStockBooks     Int      @default(0)
+  peakUsageHours    String?  // Could be JSON string
+}
